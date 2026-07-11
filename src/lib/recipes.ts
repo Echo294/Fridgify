@@ -56,7 +56,8 @@ export async function getRecipesForQuiz(query: string, type: string) {
     return data;
   }
 
-  // First attempt came back empty — loosen the search and try again.
+  // First attempt came back empty — drop the keyword but keep the type
+  // filter locked in, so results stay dinner-appropriate.
   console.log("Quiz search empty, retrying with type only");
   const fallback = await supabase.functions.invoke("quiz-search", {
     body: { query: "", type, number: 10 },
@@ -67,15 +68,5 @@ export async function getRecipesForQuiz(query: string, type: string) {
     throw fallback.error;
   }
 
-  if (fallback.data && fallback.data.length > 0) {
-    return fallback.data;
-  }
-
-  // Still nothing — drop the type filter too and just get popular recipes.
-  console.log("Quiz search still empty, retrying with no filters");
-  const lastResort = await supabase.functions.invoke("quiz-search", {
-    body: { query: "", type: "", number: 10 },
-  });
-
-  return lastResort.data ?? [];
+  return fallback.data ?? [];
 }

@@ -95,19 +95,12 @@ export function buildQuizSearch(
     .map((tag) => TAG_TO_KEYWORD[tag])
     .filter((kw) => kw && kw.length > 0);
 
-  // Pick just one keyword, in priority order, to keep the search broad
-  // enough to actually return results.
   const query =
     KEYWORD_PRIORITY.find((kw) => availableKeywords.includes(kw)) ?? "";
 
-  let type = "";
-  if (allTags.includes("sweet")) {
-    type = "dessert";
-  } else if (allTags.includes("snack")) {
-    type = "snack";
-  } else if (allTags.includes("meal")) {
-    type = "main course";
-  }
+  // Quiz results should always be dinner-appropriate — Spoonacular doesn't
+  // have a literal "dinner" type, so "main course" is the closest match.
+  const type = "main course";
 
   return { query, type };
 }

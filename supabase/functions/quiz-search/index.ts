@@ -32,6 +32,8 @@ serve(async (req: Request): Promise<Response> => {
     apiKey,
     number: String(number),
     addRecipeInformation: "false",
+    sort: "popularity",
+    sortDirection: "desc",
   });
 
   if (query) params.set("query", query);
@@ -56,8 +58,6 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
-    // Normalize to a plain array of {id, title, image}, matching what
-    // RecipeCard expects
     const results = (data.results ?? []).map((r: any) => ({
       id: r.id,
       title: r.title,
