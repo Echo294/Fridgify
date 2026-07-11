@@ -39,3 +39,43 @@ export async function getRecipesByIngredients(
 
   return data ?? [];
 }
+
+export async function getRecipesForQuiz(query: string, type: string) {
+  const result = await supabase.functions.invoke("quiz-search", {
+    body: { query, type, number: 10 },
+  });
+
+  const { data, error } = result;
+
+  if (error) {
+    console.log("QUIZ SEARCH ERROR:", error);
+    throw error;
+  }
+
+  if (data && data.length > 0) {
+    return data;
+  }
+
+  // First attempt came back empty — loosen the search and try again.
+  console.log("Quiz search empty, retrying with type only");
+  const fallback = await supabase.functions.invoke("quiz-search", {
+    body: { query: "", type, number: 10 },
+  });
+
+  if (fallback.error) {
+    console.log("QUIZ SEARCH FALLBACK ERROR:", fallback.error);
+    throw fallback.error;
+  }
+
+  if (fallback.data && fallback.data.length > 0) {
+    return fallback.data;
+  }
+
+  // Still nothing — drop the type filter too and just get popular recipes.
+  console.log("Quiz search still empty, retrying with no filters");
+  const lastResort = await supabase.functions.invoke("quiz-search", {
+    body: { query: "", type: "", number: 10 },
+  });
+
+  return lastResort.data ?? [];
+}

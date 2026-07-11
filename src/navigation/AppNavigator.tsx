@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import FeedbackScreen from "@/screens/FeedbackScreen";
 import AddItemScreen from "../screens/AddItemScreen";
 import EditItemScreen from "../screens/EditItem";
+import FoodQuizScreen from "../screens/FoodQuizScreen";
 import HomeScreen from "../screens/HomeScreen";
 import ItemsScreen from "../screens/ItemsScreen";
 import LoginScreen from "../screens/LoginScreen";
@@ -29,6 +30,7 @@ type RootStackParamList = {
   Recipes: { recipes: Recipe[] };
   RecipeDetail: { id: number | string };
   Feedback: undefined;
+  FoodQuiz: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -46,6 +48,7 @@ export default function AppNavigator() {
         <Stack.Screen name="Recipes" component={RecipesScreen} />
         <Stack.Screen name="RecipeDetail" component={RecipeDetails} />
         <Stack.Screen name="Feedback" component={FeedbackScreen} />
+        <Stack.Screen name="FoodQuiz" component={FoodQuizScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

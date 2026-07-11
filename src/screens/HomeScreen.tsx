@@ -19,6 +19,10 @@ export default function HomeScreen() {
         title="Send Feedback"
         onPress={() => navigation.navigate("Feedback")}
       />
+      <Button
+        title="What should I eat?"
+        onPress={() => navigation.navigate("FoodQuiz")}
+      />
     </View>
   );
 }

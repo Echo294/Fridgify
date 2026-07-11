@@ -5,8 +5,8 @@ interface Recipe {
   id: string;
   image: string;
   title: string;
-  usedIngredientCount: number;
-  missedIngredientCount: number;
+  usedIngredientCount?: number;
+  missedIngredientCount?: number;
 }
 
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
@@ -15,7 +15,7 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <TouchableOpacity
       style={styles.card}
-      onPress={() => navigation.navigate("RecipeDetails", { id: recipe.id })}
+      onPress={() => navigation.navigate("RecipeDetail", { id: recipe.id })}
     >
       <Image source={{ uri: recipe.image }} style={styles.image} />
 
@@ -24,13 +24,17 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
           {recipe.title}
         </Text>
 
-        <Text style={styles.subtitle}>
-          Used ingredients: {recipe.usedIngredientCount}
-        </Text>
+        {recipe.usedIngredientCount !== undefined && (
+          <Text style={styles.subtitle}>
+            Used ingredients: {recipe.usedIngredientCount}
+          </Text>
+        )}
 
-        <Text style={styles.subtitle}>
-          Missing ingredients: {recipe.missedIngredientCount}
-        </Text>
+        {recipe.missedIngredientCount !== undefined && (
+          <Text style={styles.subtitle}>
+            Missing ingredients: {recipe.missedIngredientCount}
+          </Text>
+        )}
       </View>
     </TouchableOpacity>
   );
